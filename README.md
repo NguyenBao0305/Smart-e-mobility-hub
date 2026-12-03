@@ -101,7 +101,4 @@ Run the backend tests from `backend/` with JDK 25.
 On macOS or Linux, use `./mvnw test`.
 
 ## Credits
-
-The original application was built by Room 209. Team members were Nguyễn Trần Tiểu Bảo, Nguyễn Thanh Bình, Nguyễn Đức Anh, Phạm Tuấn Duy, Nguyễn Hữu Duy, Ngô Gia Bảo, and Nguyễn Minh Cường.
-
 This portfolio snapshot starts from team commit `5bb64ff` and packages the application, source tests, and an isolated local demo.
