@@ -1,0 +1,40 @@
+# Portable runtimes and local database data
+/local/
+/pgdata/
+
+# Local environment and credentials (keep configuration examples)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+pg-password.txt
+
+# Logs, temporary files and database backups
+*.log
+*.log.*
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.dump
+*.backup
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+Desktop.ini
+

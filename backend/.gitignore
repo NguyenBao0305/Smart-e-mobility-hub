@@ -1,0 +1,8 @@
+# Maven build output (keep .mvn/ and Maven wrapper scripts)
+/target/
+*.class
+
+# JVM crash and profiling output
+hs_err_pid*
+replay_pid*
+*.hprof

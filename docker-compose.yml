@@ -1,0 +1,81 @@
+# ==============================================================================
+# SEMHub portfolio demo
+# ==============================================================================
+
+name: semhub-portfolio
+
+services:
+  # ----------------------------------------------------------------------------
+  # 1. PostgreSQL 17 Database
+  # ----------------------------------------------------------------------------
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-semh_db}
+      POSTGRES_USER: ${POSTGRES_USER:-semh_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-semh_pass_local}
+    volumes:
+      - semhub-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-semh_user} -d ${POSTGRES_DB:-semh_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    networks:
+      - semhub-network
+
+  # ----------------------------------------------------------------------------
+  # 2. Spring Boot 4 Backend (Java 25)
+  # ----------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-semh_db}
+      DB_USER: ${POSTGRES_USER:-semh_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-semh_pass_local}
+      SEMH_MODE: ${SEMH_MODE:-DEMO}
+      SEMH_FRESHNESS: ${SEMH_FRESHNESS:-PT10M}
+      SEMH_JOBS_ENABLED: ${SEMH_JOBS_ENABLED:-true}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-18080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'cat < /dev/null > /dev/tcp/127.0.0.1/8080'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    networks:
+      - semhub-network
+
+  # ----------------------------------------------------------------------------
+  # 3. Nginx + React 19 Frontend
+  # ----------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:80"
+    networks:
+      - semhub-network
+
+# ------------------------------------------------------------------------------
+# Volumes & Networks
+# ------------------------------------------------------------------------------
+volumes:
+  semhub-postgres-data:
+
+networks:
+  semhub-network:
+    driver: bridge

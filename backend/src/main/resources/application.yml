@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: smart-e-mobility-hub
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:semh_db}
+    username: ${DB_USER:semh_user}
+    password: ${DB_PASSWORD:semh_pass_local}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Ho_Chi_Minh
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+  task:
+    scheduling:
+      pool:
+        size: 4
+semh:
+  mode: ${SEMH_MODE:STANDARD}
+  freshness: ${SEMH_FRESHNESS:PT10M}
+  jobs-enabled: ${SEMH_JOBS_ENABLED:true}
+  hub-scan-interval: ${SEMH_HUB_SCAN_INTERVAL:30000}
+  iot-sim-interval: ${SEMH_IOT_SIM_INTERVAL:1000}
+  iot-battery-step: ${SEMH_IOT_BATTERY_STEP:1}
+server.servlet.session.cookie:
+  http-only: true
+  same-site: lax

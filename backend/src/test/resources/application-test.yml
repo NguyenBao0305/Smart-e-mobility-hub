@@ -1,0 +1,12 @@
+# KHUNG HƯỚNG DẪN — CHƯA CÓ CẤU HÌNH TEST HOẠT ĐỘNG.
+#
+# TÁC DỤNG: nơi đặt thuộc tính kiểm thử sau khi nhóm hiện thực test.
+# FLOW: PostgreSQL Testcontainer riêng -> @ServiceConnection -> Flyway -> JPA validate -> test.
+# HƯỚNG DẪN:
+# - File chỉ có comment; không ghi đè datasource trong application.yml.
+# - Chỉ bật profile test không cô lập DB; phải nối container/datasource test trước.
+# - Không dùng DB dev/dùng chung, không hard-code password thật, không thay bằng H2.
+# - Sau này dùng ddl-auto: validate và Flyway với schema/seed test riêng đã chốt.
+# - Clock/seed/fixture xác định, chỉ bật job nền nằm trong phạm vi test.
+# - Không thêm @SpringBootTest khi chưa nối datasource test rõ ràng.
+# Tham chiếu: backend/README.md (test/fixture), backend/BACKEND_DESIGN.md và src/test/java.
